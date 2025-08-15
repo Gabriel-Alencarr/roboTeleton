@@ -1,6 +1,0 @@
-# Arquivo de exemplo para configuração das credenciais
-# Copie este arquivo para .env e preencha com suas informações
-
-EMAIL=seu_email@gmail.com
-SENHA=sua_senha_aqui
-CHAVE_ACESSO=chave_de_acesso_da_nfe

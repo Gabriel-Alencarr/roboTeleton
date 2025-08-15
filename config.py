@@ -10,7 +10,7 @@ class Config:
         self.senha: Optional[str] = None
         self.chave_acesso: Optional[str] = None
         # Usar Chromium do Playwright em vez do Chrome instalado
-        self.chrome_path: str = None  # None = usar Chromium padrão do Playwright
+        self.chrome_path: str = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
         self.timeout_padrao: int = 10000
         self.timeout_captcha: int = 15000
         

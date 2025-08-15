@@ -88,10 +88,10 @@ class BrowserManager:
         """Verifica se o usuário está logado no hCaptcha"""
         try:
             # Tentar acessar uma página que requer login
-            page.goto("https://dashboard.hcaptcha.com/", timeout=10000)
+            page.goto("https://dashboard.hcaptcha.com/overview", timeout=10000)
             
-            # Verificar se há elementos que indicam que está logado
-            if page.locator("text=Dashboard").count() > 0:
+            # Verificar se a URL corresponde à página de overview (usuário logado)
+            if page.url.startswith("https://dashboard.hcaptcha.com/overview"):
                 print("✅ Usuário já está logado!")
                 return True
             else:
@@ -100,3 +100,15 @@ class BrowserManager:
         except Exception as e:
             print(f"⚠ Erro ao verificar login: {e}")
             return False
+    
+    def abrir_nfe_em_nova_guia(self):
+        """Abre a página da NF-e em uma nova guia sem sair do hCaptcha"""
+        try:
+            nfe_url = "https://www.nfe.fazenda.gov.br/portal/consultaCompleta.aspx"
+            nova_pagina = self.nova_pagina()
+            nova_pagina.goto(nfe_url, timeout=15000)
+            print("✅ Página da NF-e aberta em nova guia!")
+            return nova_pagina
+        except Exception as e:
+            print(f"⚠ Erro ao abrir página da NF-e: {e}")
+            return None

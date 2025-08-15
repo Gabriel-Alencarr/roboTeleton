@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 RoboTeleton - Bot de Consulta NF-e
-Versão Orientada a Objetos com Gerenciamento Automático de Cookies
 """
 
 # Importar a nova estrutura
